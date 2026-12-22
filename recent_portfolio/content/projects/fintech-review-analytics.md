@@ -1,6 +1,6 @@
 ---
 title: Fintech Review Analytics
-date: 2025-06-01
+date: 2026-06-01
 weight: 20
 tags: ['Python', 'NLP', 'PostgreSQL']
 external: 'https://github.com/kalkidantad/fintech-review-analytics'

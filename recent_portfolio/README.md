@@ -18,8 +18,10 @@ hugo server -D --baseURL http://localhost:1313/ --appendPort=false
 Or simply:
 
 ```bash
-hugo server -D -b http://localhost:1313/
+hugo server -D
 ```
+
+Open **http://localhost:1313/MyPortfolio/** (matches the GitHub Pages path). A dev config sets this `baseURL` automatically.
 
 ## Deploy (GitHub Pages)
 
@@ -36,4 +38,4 @@ After pushing this branch / merging to `main`:
 2. Source: **GitHub Actions**
 3. Run the **Deploy Hugo academic portfolio** workflow
 
-Update `email` (and other fields) in `hugo.toml` before sharing publicly.
+Update site fields in `config/_default/hugo.toml` before sharing publicly.

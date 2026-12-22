@@ -1,12 +1,32 @@
 <header class="site-header">
-  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Params.name }}</a>
-  <nav class="site-nav" aria-label="Primary">
-    <ul>
-      {{ range site.Menus.main }}
-        <li>
-          <a href="{{ .URL }}" {{ if $.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name }}</a>
-        </li>
-      {{ end }}
-    </ul>
-  </nav>
+  <div class="site-header-inner">
+    <div class="site-identity">
+      <a class="brand" href="{{ site.Home.RelPermalink }}">
+        <span class="brand-name">{{ site.Params.name }}</span>
+      </a>
+    </div>
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="site-nav-panel"
+      aria-label="Open navigation menu"
+    >
+      <span class="nav-toggle-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="nav-toggle-close" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav-panel" class="site-nav" aria-label="Primary">
+      <ul>
+        {{ range site.Menus.main }}
+          <li>
+            <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+          </li>
+        {{ end }}
+      </ul>
+    </nav>
+  </div>
 </header>

@@ -5,6 +5,6 @@ weight: 20
 summary: AI-powered flood intelligence protecting 1.8M+ Ghanainas across 10 districts.
 ---
 
-The project solves the most critical problem: lack of reliable data.
+I implemented multi-source fusion with source weighting and uncertainty quantification, degraded-mode behavior when sources are absent, and explainable confidence—for example, higher scores when rainfall, river-level, and satellite indicators agree. The work shipped on the platform with systematic validation before release.
 
-My contribution includes the explainability and prediction API by building a FastAPI service layer with SHAP/XGBoost integration, the forecast fusion layer, and real-time data ingestion pipelines from sources such as CHIRPS, GloFAS and Flood Hub; showing how much each source pushed the final score above or below a neutral baseline, which makes multi-source forecasts auditable and actionable.
+I am lead author on manuscript work on adaptive multi-source forecast fusion and calibrated uncertainty for flood early warning in Ghana, including source-weighting methodology, calibration analysis, and interpretation of confidence estimates in the field.

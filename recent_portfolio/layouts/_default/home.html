@@ -1,0 +1,71 @@
+{{ define "main" }}
+<section class="hero hero-academic">
+  <div class="hero-atmosphere" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-intro">
+      <div class="hero-copy">
+        <p class="hero-kicker">{{ site.Params.role }}</p>
+        <h1 class="hero-brand">{{ site.Params.name }}</h1>
+        <p class="hero-lead">{{ site.Params.tagline }}</p>
+      </div>
+      {{ with resources.Get "images/kalkidan-tadesse-nigatu.jpg" }}
+        {{ $portrait := .Fill "400x400 q98 Lanczos" }}
+        {{ $portrait2x := .Fill "800x800 q98 Lanczos" }}
+        <figure class="hero-portrait">
+          <img
+            src="{{ $portrait2x.RelPermalink }}"
+            srcset="{{ $portrait.RelPermalink }} 400w, {{ $portrait2x.RelPermalink }} 800w"
+            sizes="(max-width: 860px) 6.5rem, 11rem"
+            alt="{{ site.Params.name }}"
+            width="{{ $portrait2x.Width }}"
+            height="{{ $portrait2x.Height }}"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          >
+        </figure>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ partial "home-about.html" . }}
+
+{{ with site.GetPage "research" }}
+<section class="band band-highlights" data-reveal>
+  <div class="band-head band-head-split">
+    <div>
+      <p class="section-label">Research</p>
+      <h2>Recent focus</h2>
+      <p>Healthcare AI, computer vision, and computational sustainability.</p>
+    </div>
+    <a class="section-more" href="{{ .RelPermalink }}">All research</a>
+  </div>
+  <div class="entry-list">
+    {{ range first 3 .Pages.ByWeight }}
+      {{ partial "entry-card.html" . }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with site.GetPage "projects" }}
+<section class="band band-highlights" data-reveal>
+  <div class="band-head band-head-split">
+    <div>
+      <p class="section-label">Projects</p>
+      <h2>Selected work</h2>
+      <p>Engineering and analysis from research collaborations and open source.</p>
+    </div>
+    <a class="section-more" href="{{ .RelPermalink }}">All projects</a>
+  </div>
+  <div class="entry-list">
+    {{ range first 3 .Pages.ByWeight }}
+      {{ partial "entry-card.html" . }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ partial "home-skills.html" . }}
+{{ end }}
