@@ -5,6 +5,9 @@ date: 2024-01-01
 end: Present
 weight: 20
 summary: ML Summer School 2026 · Deep Learning with Keras and TensorFlow · Computer Vision · Neural Networks with Keras
+build:
+  render: never
+  list: local
 ---
 
 - [ML Summer School 2026](https://credsverse.com/credentials/bfbf527c-d46c-4322-b778-ac43fe926004)

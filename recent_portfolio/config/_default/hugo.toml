@@ -9,7 +9,6 @@ canonifyURLs = false
   role = 'Research & Engineering'
   affiliation = 'American College of Technology'
   tagline = 'Building rigorous AI with an academic focus on health AI, computer vision, climate intelligence, and interpretability.'
-  email = 'kalkidantadns1@gmail.com'
   github = 'https://github.com/kalkidantad'
   linkedin = 'https://www.linkedin.com/in/kt-in/'
   substack = 'https://substack.com/@kalkidantadesse7'
@@ -17,29 +16,21 @@ canonifyURLs = false
 
 [menus]
   [[menus.main]]
-    name = 'About'
-    pageRef = '/about'
-    weight = 10
-  [[menus.main]]
     name = 'Research'
     pageRef = '/research'
-    weight = 20
-  [[menus.main]]
-    name = 'Education'
-    pageRef = '/education'
-    weight = 30
+    weight = 10
+  # [[menus.main]]
+  #   name = 'Education'
+  #   pageRef = '/education'
+  #   weight = 20
   [[menus.main]]
     name = 'Experience'
     pageRef = '/experience'
-    weight = 40
+    weight = 30
   [[menus.main]]
     name = 'Projects'
     pageRef = '/projects'
-    weight = 50
-  [[menus.main]]
-    name = 'Contact'
-    pageRef = '/contact'
-    weight = 60
+    weight = 40
 
 [markup.goldmark.renderer]
   unsafe = true

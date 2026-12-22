@@ -2,9 +2,9 @@
 <html lang="{{ site.Language.Lang }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Summary }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <meta name="description" content="{{ if .IsHome }}{{ site.Params.description }}{{ else }}{{ with .Summary }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
   <meta name="theme-color" content="#0c1f3d">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ "favicon.svg" | relURL }}">
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
   {{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $css.Data.Integrity }}"{{ end }}>
 </head>
 <body class="{{ if .IsHome }}is-home{{ end }}">
   <div class="page-shell">
@@ -44,6 +44,35 @@
         });
       }, { threshold: 0.16 });
       nodes.forEach((n) => io.observe(n));
+
+      const header = document.querySelector('.site-header');
+      const toggle = document.querySelector('.nav-toggle');
+      const navPanel = document.getElementById('site-nav-panel');
+      if (header && toggle && navPanel) {
+        const mq = window.matchMedia('(min-width: 900px)');
+        const setNavOpen = (open) => {
+          header.classList.toggle('is-nav-open', open);
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        };
+        const syncNav = () => {
+          if (mq.matches) {
+            setNavOpen(false);
+          }
+        };
+        mq.addEventListener('change', syncNav);
+        syncNav();
+        toggle.addEventListener('click', () => {
+          setNavOpen(!header.classList.contains('is-nav-open'));
+        });
+        navPanel.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            if (!mq.matches) {
+              setNavOpen(false);
+            }
+          });
+        });
+      }
     })();
   </script>
 </body>

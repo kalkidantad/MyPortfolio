@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="page">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="page-lead">{{ . }}</p>{{ end }}
+  </header>
+  {{ with .Content }}
+    <div class="prose">{{ . }}</div>
+  {{ end }}
+  <div class="entry-list">
+    {{ range .Pages.ByWeight }}
+      {{ partial "entry-education.html" . }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

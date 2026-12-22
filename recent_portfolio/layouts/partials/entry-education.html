@@ -1,0 +1,20 @@
+<article class="entry entry--static">
+  <div class="entry-meta">
+    {{ with .Params.institution }}<span>{{ . }}</span>{{ end }}
+    {{ if or .Params.period .Params.start .Date .Params.end }}
+      <time{{ if not .Date.IsZero }} datetime="{{ .Date.Format "2006-01-02" }}"{{ end }}>
+        {{- with .Params.period -}}
+          {{ . }}
+        {{- else -}}
+          {{- with .Params.from }}{{ . }}{{ else }}{{ if not .Date.IsZero }}{{ .Date.Format "2006" }}{{ end }}{{ end -}}
+          {{- with .Params.end }} – {{ . }}{{ end -}}
+        {{- end -}}
+      </time>
+    {{ end }}
+  </div>
+  <h2>{{ .Title }}</h2>
+  {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+  {{ with .Content }}
+    <div class="entry-body prose">{{ . }}</div>
+  {{ end }}
+</article>
